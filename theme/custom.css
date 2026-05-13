@@ -1,0 +1,69 @@
+/* --- 1. 字体与行高（全局通用，不分主题） --- */
+body {
+    font-family: "Helvetica Neue", Helvetica, Arial, "Microsoft YaHei", sans-serif;
+    line-height: 1.8; /* 廖雪峰风格宽行距 */
+}
+
+.content main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 30px 40px;
+}
+
+/* --- 2. 廖雪峰风格定制 (仅在 Light/White 主题下触发) --- */
+/* .js 类名是 mdbook 切换主题时加在 html 上的标记 */
+.light, .white {
+    --lxf-sidebar-bg: #f8f8f8;
+    --lxf-active-blue: #e6f7ff;
+    --lxf-active-text: #1890ff;
+    --lxf-link: #008cba;
+}
+
+/* 只有明亮模式下才强制设置这些颜色 */
+.light body, .white body {
+    background-color: #fbfbfb !important;
+    color: #333 !important;
+}
+
+.light .sidebar, .white .sidebar {
+    background-color: var(--lxf-sidebar-bg) !important;
+    border-right: 1px solid #eeeeee !important;
+}
+
+.light .sidebar-scrollbox, .white .sidebar-scrollbox {
+    background-color: var(--lxf-sidebar-bg) !important;
+}
+
+/* 明亮模式下的导航项 */
+.light .sidebar a, .white .sidebar a {
+    color: #555 !important;
+    padding: 8px 20px !important;
+}
+
+.light .sidebar a.active, .white .sidebar a.active {
+    color: var(--lxf-active-text) !important;
+    background-color: var(--lxf-active-blue) !important;
+    border-right: 3px solid var(--lxf-active-text) !important;
+}
+
+/* 明亮模式下的标题下划线 */
+.light h1, .light h2, .white h1, .white h2 {
+    border-bottom: 1px solid #eeeeee;
+}
+
+/* --- 3. 自动适配暗黑主题 (Coal / Navy / Ayu) --- */
+/* 当主题不是 light 或 white 时，我们不做强制背景覆盖 */
+/* 这样文字颜色就会自动跟随系统的变量，如 --fg */
+
+/* 针对代码块的通用优化，使其在暗色下也能看清 */
+pre {
+    border-radius: 4px;
+    padding: 16px;
+    line-height: 1.45;
+    border: 1px solid rgba(128, 128, 128, 0.2);
+}
+
+/* 在暗色主题下，稍微调暗代码块背景，防止刺眼 */
+.coal pre, .navy pre, .ayu pre {
+    background-color: rgba(0, 0, 0, 0.2) !important;
+}

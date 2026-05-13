@@ -1,0 +1,95 @@
+@media only screen and (max-width:1439px) {
+    .sidetoc {
+        display: none;
+    }
+}
+
+@media only screen and (min-width:1440px) {
+    main {
+        position: relative;
+    }
+    .sidetoc {
+        margin-left: auto;
+        margin-right: auto;
+        left: calc(100% + (var(--content-max-width))/4 - 140px);
+        position: absolute;
+    }
+    .pagetoc {
+        position: fixed;
+        width: 200px;
+        height: calc(100vh - var(--menu-bar-height) - 0.67em * 4);
+        overflow: auto;
+    }
+    .pagetoc a {
+        border-left: 1px solid var(--sidebar-bg);
+        color: var(--fg) !important;
+        display: block;
+        
+        /* --- 核心修改部分 --- */
+        font-size: 14px;       /* 调小字体，默认通常是 16px 或 14px */
+        line-height: 1.2;      /* 紧凑的行高 */
+        padding-top: 3px;      /* 减小上间距（原为 5px） */
+        padding-bottom: 3px;   /* 减小下间距（原为 5px） */
+        padding-left: 10px;
+        /* -------------------- */
+        
+        text-align: left;
+        text-decoration: none;
+        transition: all 0.2s ease; /* 添加平滑过渡效果，更有质感 */
+    }
+    .pagetoc a:hover,
+    .pagetoc a.active {
+        background: var(--sidebar-bg);
+        color: var(--sidebar-fg) !important;
+    }
+    .pagetoc .active {
+        background: var(--sidebar-bg);
+        color: var(--sidebar-fg);
+    }
+    .pagetoc .pagetoc-H2 {
+        padding-left: 10px;
+    }
+    .pagetoc .pagetoc-H3 {
+        padding-left: 20px;
+    }
+    .pagetoc .pagetoc-H4 {
+        padding-left: 30px;
+    }
+    .pagetoc .pagetoc-H5 {
+        display: none;
+    }
+    .pagetoc .pagetoc-H6 {
+        display: none;
+    }
+
+    /* 二级标题前加 - */
+    .pagetoc .pagetoc-H2::before {
+        content: "-";
+        opacity: 0.7;      /* 稍微调淡一点，不抢文字风头 */
+    }
+    
+    /* 三级标题前加 * */
+    .pagetoc .pagetoc-H3::before {
+        content: "› ";
+        opacity: 0.7;
+    }
+    
+    /* 四级标题前加 ^ */
+    .pagetoc .pagetoc-H4::before {
+        content: "+";
+        opacity: 0.7;
+    }  
+    .pagetoc a::before {
+        display: inline-block;
+        width: 0.8em;      /* 预留固定宽度，确保文字垂直对齐 */
+        text-align: left;
+        opacity: 0.5;      /* 默认半透明 */
+        font-variant-numeric: tabular-nums; /* 如果用数字，确保等宽 */
+    }  
+    /* 调整激活状态下的符号颜色（可选） */
+    .pagetoc a.active::before {
+        opacity: 1;
+        color: var(--gh-text-link);
+    }
+
+}

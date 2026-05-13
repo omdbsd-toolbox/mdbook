@@ -1,0 +1,73 @@
+[book]
+authors = ["author name"]
+language = "en"
+src = "src"
+title = "your-mdbook-title"
+
+# [preprocessor.toc]
+# command = "mdbook-toc"
+# renderer = ["html"]
+
+[preprocessor.admonish]
+command = "mdbook-admonish"
+assets_version = "3.0.2"    # do not edit: managed by `mdbook-admonish install`
+
+[preprocessor.image-size]
+command = "mdbook-image-size"
+
+[preprocessor.pagetoc]
+scroll_offset = 100 # pixels added to scroll position for active header detection (default: 10)
+
+#[preprocessor.katex]
+#after = ["links"]
+#renderer = ["html"]
+
+
+[preprocessor.mermaid]
+command = "mdbook-mermaid"
+
+[preprocessor.langtabs]
+command = "mdbook-langtabs"
+
+
+# --- 输出配置部分 ---
+[output.html]
+# 1. 核心：通过追加 JS 实现中文搜索劫持
+# 注意顺序：先加载 fzf 库，再加载你的劫持脚本
+
+additional-js = [
+    "theme/mathjax-config.js",
+    "theme/fzf.umd.js",
+    "theme/elasticlunr.js",
+    "theme/search-fix.js",
+    "theme/pagetoc.js",
+    "theme/mermaid.min.js",
+    "theme/mermaid-init.js", 
+    "theme/langtabs.js",
+    "theme/update_time.js",
+]
+additional-css = [
+    "theme/custom.css",
+    "theme/mdbook-admonish.css",
+    "theme/pagetoc.css", 
+    "theme/langtabs.css",  
+]
+
+# 1. 你的 Gogs 仓库主页地址
+git-repository-url = "your-repo-url"
+edit-url-template = "your-repo-url/_edit/main/{path}"
+
+default-theme = "Rust"
+preferred-dark-theme = "Rust"
+
+# 4. 搜索基础配置（虽然我们劫持了它，但这些开关依然生效）
+[output.html.search]
+enable = true
+limit-results = 30
+use-boolean-and = true
+
+[output.html.fold]
+enable = true
+level = 0
+
+#[output.katex]
